@@ -1,18 +1,13 @@
 import "./App.css";
-import { Icon } from "@iconify/react";
 import { useParams } from "react-router";
 
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 
 function App() {
 
   const params = useParams();
 
   console.log("Params:", params.id);
-
-  const notify = () => {
-    toast.error("Wow so easy!");
-  };
 
   return (
     <>

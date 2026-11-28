@@ -1,0 +1,28 @@
+backend:
+  name: github
+  repo: FahmiAffan/baraka-web-compro # Ganti dengan repositori Anda
+  branch: main
+  # base_url: https://oauth-anda.domain.com # Jika menggunakan proxy OAuth
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "our_teams"
+    label: "Our Teams"
+    folder: "src/content/our_teams"
+    create: true
+    fields:
+      - { label: "Foto", name: "image", widget: "image" }
+      - { label: "Nama", name: "name", widget: "string" }
+      - { label: "Posisi", name: "position", widget: "string" }
+  - name: "our_projects"
+    label: "Our Projects"
+    folder: "src/content/our_projects"
+    create: true
+    fields:
+      - { label: "Foto", name: "image", widget: "image" }
+      - { label: "Judul", name: "name", widget: "string" }
+      - { label: "Deskripsi", name: "description", widget: "text" }
+      - { label: "Status", name: "status", widget: "string" }
+      - { label: "Client", name: "client", widget: "string" }
