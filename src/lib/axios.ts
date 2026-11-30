@@ -10,10 +10,6 @@ const api = axios.create({
 
 api.interceptors.response.use((response) => {
     console.log(cookie);
-    
-    if (response.data.accessToken) {
-        
-    }
 
     return response;
 });

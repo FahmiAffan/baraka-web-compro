@@ -1,4 +1,4 @@
-import { type UseFormRegister } from "react-hook-form";
+import { type UseFormRegisterReturn } from "react-hook-form";
 
 export const TextField = ({
   label,
@@ -15,7 +15,7 @@ export const TextField = ({
   value?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   className?: string;
-  register?: ReturnType<UseFormRegister<any>>;
+  register?: UseFormRegisterReturn;
   required?: boolean;
 }) => {
   return (

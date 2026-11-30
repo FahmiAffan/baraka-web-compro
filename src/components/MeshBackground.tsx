@@ -1,4 +1,3 @@
-import react from "react";
 import "./MeshBackground.css";
 
 export default function MeshBackground() {
