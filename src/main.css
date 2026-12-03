@@ -13,6 +13,8 @@
 @theme {
   /* ---------- Typography ---------- */
   --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-display: "Barlow Condensed", "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --text-display: 3.5rem;
@@ -59,6 +61,7 @@
   --color-primary-element-90: #3d4756;
   --color-primary-element-100: #27313f;
   --color-primary-element-110: #121c2a;
+  --color-primary-element-120: #0a1422;
 
   /* ---------- SECONDARY-ELEMENT ---------- */
   --color-secondary-element-utama: #d97706;
@@ -125,9 +128,31 @@
     color: inherit;
   }
 
+  /* Header sticky (96px) tidak menutupi judul section saat anchor diklik. */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 6rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .animate-marquee {
       animation: none;
+    }
+  }
+}
+
+@layer components {
+  /* Lebar konten mengikuti artboard desain (1284px -> margin 40px). */
+  .container-page {
+    width: 100%;
+    max-width: 1288px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2.5rem;
     }
   }
 }

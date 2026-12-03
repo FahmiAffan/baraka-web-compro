@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 const navItems = [
-  { label: "Home", to: "/home" },
-  { label: "About Us", to: "/about" },
-  { label: "Our Services", to: "/services" },
-  { label: "Our Projects", to: "/" },
-  { label: "Our Teams", to: "/our-teams" },
+  { label: "Home", to: "/", hash: null },
+  { label: "About Us", to: "/#about", hash: null },
+  { label: "Our Services", to: "/#services", hash: null },
+  { label: "Our Projects", to: "/our-projects", hash: null },
+  { label: "Our Teams", to: "/our-teams", hash: null },
 ];
 
 function Logo() {

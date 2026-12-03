@@ -1,16 +1,19 @@
-import "./HomePage.css";
-import MeshBackground from "../../components/MeshBackground";
+import HomeHero from "../../components/home/HomeHero";
+import HomeServices from "../../components/home/HomeServices";
+import HomeAbout from "../../components/home/HomeAbout";
+import HomeProjects from "../../components/home/HomeProjects";
+import HomeGratification from "../../components/home/HomeGratification";
+import HomeCompanyProfile from "../../components/home/HomeCompanyProfile";
 
 export default function Home() {
   return (
     <>
-      <h1>haloo</h1>
-      <div>
-        <MeshBackground />
-        <MeshBackground />
-      </div>
-      <p>Welcome to the Home Page!</p>
-      <p>This is where you can find the latest updates and news.</p>
+      <HomeHero />
+      <HomeServices />
+      <HomeAbout />
+      <HomeProjects />
+      <HomeGratification />
+      <HomeCompanyProfile />
     </>
   );
 }

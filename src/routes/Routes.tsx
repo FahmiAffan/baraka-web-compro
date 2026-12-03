@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import App from "../App";
 import Layout from "../components/layout/Layout";
 import Home from "../pages/home/HomePage";
@@ -10,9 +10,10 @@ export const router = createBrowserRouter([
     path: "/",
     element: <Layout />,
     children: [
-      { index: true, element: <OurProject /> },
-      { path: "home", element: <Home /> },
+      { index: true, element: <Home /> },
+      { path: "our-projects", element: <OurProject /> },
       { path: "our-teams", element: <OurTeams /> },
+      { path: "home", element: <Navigate to="/" replace /> },
       { path: "app", element: <App /> },
     ],
   },

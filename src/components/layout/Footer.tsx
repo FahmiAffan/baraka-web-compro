@@ -3,71 +3,81 @@ import { Link } from "react-router-dom";
 const services = [
   "Arsitektur",
   "Interior Design",
-  "Construction and Renovation",
+  "Construction and Renovate",
   "3D Rendering",
 ];
 
 const company = [
-  { label: "About Us", to: "/about" },
-  { label: "Our Service", to: "/services" },
-  { label: "Portfolio", to: "/" },
-  { label: "Our Teams", to: "/our-teams" },
-  { label: "Contact", to: "/contact" },
+  { label: "About Us", to: "/#about" },
+  { label: "Our Service", to: "/#services" },
+  { label: "Portfolio", to: "/our-projects" },
+  { label: "Credentials", to: "/#credentials" },
+  { label: "Contact", to: "/#contact" },
+];
+
+const addressLines = [
+  "Ruko Delta Niaga Blok B No. 12 - 15 Jalan Waru Delta",
+  "Silicon 2 Lippo Cikarang Kecamatan Cikarang Selatan",
+  "Kabupaten Bekasi 17550",
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-primary-element-110 text-primary-element-0">
-      <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-12 md:grid-cols-2 lg:grid-cols-4">
-        <div className="flex flex-col gap-3 lg:col-span-2">
-          <h2 className="text-heading-3 font-bold">PT, Multi Design Konstruksindo</h2>
-          <p className="max-w-sm text-body-sm uppercase text-primary-element-50">
-            Ruko Delta Niaga Blok B No. 12 – 15, Jalan Waru Delta, Suko
-            Manunggal, Kecamatan Cibarusah, Kabupaten Bekasi 17530
+    <footer id="contact" className="scroll-mt-24 bg-primary-element-120 text-white">
+      <div className="container-page grid gap-10 pb-[66px] pt-[66px] md:grid-cols-[1fr_263px_91px] md:gap-0">
+        <div>
+          <h2 className="text-[20px] font-bold leading-[28px]">PT. Multi Design Konstruksindo</h2>
+          <p className="mt-[10px] text-[15px] uppercase leading-[28px] text-primary-element-20">
+            {addressLines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </p>
           <a
-            href="tel:+622199131063"
-            className="text-body-sm text-primary-element-20 hover:text-secondary-element-30"
+            href="tel:+622189910063"
+            className="mt-[5px] block text-[15px] leading-[28px] text-primary-element-20 hover:text-secondary-element-30"
           >
-            (021)-99131063
+            (021)-89910063
           </a>
           <a
-            href="mailto:multidesignci@gmail.com"
-            className="text-body-sm text-primary-element-20 hover:text-secondary-element-30"
+            href="mailto:multidesignk@gmail.com"
+            className="mt-[5px] block text-[15px] leading-[28px] text-primary-element-20 hover:text-secondary-element-30"
           >
-            multidesignci@gmail.com
+            multidesignk@gmail.com
           </a>
         </div>
 
-        <nav aria-label="Services" className="flex flex-col gap-2">
-          <h3 className="mb-1 text-caption uppercase tracking-wide text-primary-element-50">
-            Services
-          </h3>
-          {services.map((service) => (
-            <span key={service} className="text-body-sm text-primary-element-20">
-              {service}
-            </span>
-          ))}
+        <nav aria-label="Service">
+          <h3 className="text-[16px] font-semibold leading-[24px] text-white">Service</h3>
+          <ul className="mt-[11px]">
+            {services.map((service) => (
+              <li key={service} className="text-[16px] leading-[30px] text-primary-element-20">
+                {service}
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <nav aria-label="Company" className="flex flex-col gap-2">
-          <h3 className="mb-1 text-caption uppercase tracking-wide text-primary-element-50">
-            Company
-          </h3>
-          {company.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              className="text-body-sm text-primary-element-20 hover:text-secondary-element-30"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Company">
+          <h3 className="text-[16px] font-semibold leading-[24px] text-white">Company</h3>
+          <ul className="mt-[11px]">
+            {company.map((item) => (
+              <li key={item.label}>
+                <Link
+                  to={item.to}
+                  className="block text-[16px] leading-[30px] text-primary-element-20 hover:text-secondary-element-30"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       </div>
 
-      <div className="border-t border-primary-element-100">
-        <p className="mx-auto max-w-[1320px] px-5 py-5 text-caption text-primary-element-60">
+      <div className="border-t border-white/10">
+        <p className="container-page pb-[16px] pt-3 text-[15px] leading-[24px] text-primary-element-40">
           © 2024 Multi Design. All rights reserved.
         </p>
       </div>
