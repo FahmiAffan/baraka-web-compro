@@ -8,8 +8,31 @@ export default function Layout() {
 
   useEffect(() => {
     if (!hash) return;
-    const target = document.getElementById(hash.slice(1));
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const id = hash.slice(1);
+    const scrollToTarget = () => {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    scrollToTarget();
+
+    // Gambar/font di atas target bisa menggeser layout setelah scroll pertama,
+    // jadi posisi dirapikan lagi ketika semua resource selesai dimuat.
+    const frame = requestAnimationFrame(scrollToTarget);
+    const onLoad = () => scrollToTarget();
+
+    if (document.readyState === "complete") {
+      onLoad();
+    } else {
+      window.addEventListener("load", onLoad);
+    }
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("load", onLoad);
+    };
   }, [hash, pathname]);
 
   return (

@@ -2,8 +2,6 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import App from "../App";
 import Layout from "../components/layout/Layout";
 import Home from "../pages/home/HomePage";
-import OurProject from "../pages/project/OurProjectPage";
-import OurTeams from "../pages/team/OurTeamsPage";
 
 export const router = createBrowserRouter([
   {
@@ -11,8 +9,9 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
-      { path: "our-projects", element: <OurProject /> },
-      { path: "our-teams", element: <OurTeams /> },
+      /* URL lama tetap hidup: dialihkan ke section Our Projects / Our Teams di Home. */
+      { path: "our-projects", element: <Navigate to="/#projects" replace /> },
+      { path: "our-teams", element: <Navigate to="/#teams" replace /> },
       { path: "home", element: <Navigate to="/" replace /> },
       { path: "app", element: <App /> },
     ],

@@ -10,7 +10,7 @@ const services = [
 const company = [
   { label: "About Us", to: "/#about" },
   { label: "Our Service", to: "/#services" },
-  { label: "Portfolio", to: "/our-projects" },
+  { label: "Portfolio", to: "/#projects" },
   { label: "Credentials", to: "/#credentials" },
   { label: "Contact", to: "/#contact" },
 ];

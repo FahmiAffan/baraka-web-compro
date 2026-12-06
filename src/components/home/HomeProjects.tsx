@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SectionLabel from "./SectionLabel";
 import { projects } from "../../content/projects";
 import { projectsSection } from "../../content/home";
@@ -6,7 +6,49 @@ import { projectsSection } from "../../content/home";
 const CARD_WIDTH = 309;
 const ACTIVE_WIDTH = 372;
 const GAP = 12;
-const SLIDE_STEP = CARD_WIDTH + GAP;
+
+type CarouselMetrics = {
+  cardWidth: number;
+  activeWidth: number;
+  cardHeight: number;
+  activeHeight: number;
+};
+
+/** Ukuran kartu mengecil di layar kecil agar carousel tetap muat tanpa overflow. */
+function useCarouselMetrics(): CarouselMetrics {
+  const [metrics, setMetrics] = useState<CarouselMetrics>({
+    cardWidth: CARD_WIDTH,
+    activeWidth: ACTIVE_WIDTH,
+    cardHeight: 436,
+    activeHeight: 502,
+  });
+
+  useEffect(() => {
+    const update = () => {
+      const viewport = window.innerWidth;
+
+      if (viewport < 640) {
+        setMetrics({
+          cardWidth: Math.round(viewport * 0.58),
+          activeWidth: Math.round(viewport * 0.7),
+          cardHeight: 320,
+          activeHeight: 360,
+        });
+      } else if (viewport < 768) {
+        setMetrics({ cardWidth: 309, activeWidth: 372, cardHeight: 380, activeHeight: 420 });
+      } else {
+        setMetrics({ cardWidth: CARD_WIDTH, activeWidth: ACTIVE_WIDTH, cardHeight: 436, activeHeight: 502 });
+      }
+    };
+
+    update();
+    window.addEventListener("resize", update);
+
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  return metrics;
+}
 
 const cards = projects.map((project, index) => ({
   id: project.id,
@@ -68,15 +110,16 @@ function CircleButton({
 
 export default function HomeProjects() {
   const [active, setActive] = useState(0);
+  const metrics = useCarouselMetrics();
   const total = cards.length;
 
   return (
-    <section id="projects" className="bg-white pb-[108px] pt-[106px]">
+    <section id="projects" className="overflow-hidden bg-white pb-16 pt-14 md:pb-[108px] md:pt-[106px]">
       <div className="container-page grid items-start gap-10 md:grid-cols-[320px_1fr] md:gap-[48px]">
         <div className="md:pt-[114px]">
           <SectionLabel>{projectsSection.label}</SectionLabel>
 
-          <p className="mt-5 max-w-[256px] text-[17px] leading-[28px] text-[#4b5563]">
+          <p className="mt-5 max-w-[256px] text-[15px] leading-[26px] text-[#4b5563] sm:text-[17px] sm:leading-[28px]">
             {projectsSection.intro}
           </p>
 
@@ -101,10 +144,13 @@ export default function HomeProjects() {
           </div>
         </div>
 
-        <div className="-mr-10 overflow-hidden">
+        <div className="-mr-5 overflow-hidden md:-mr-10">
           <div
-            className="flex h-[502px] items-center gap-3 transition-transform duration-300 ease-out"
-            style={{ transform: `translateX(-${active * SLIDE_STEP}px)` }}
+            className="flex items-center gap-3 transition-transform duration-300 ease-out"
+            style={{
+              height: metrics.activeHeight,
+              transform: `translateX(-${active * (metrics.cardWidth + GAP)}px)`,
+            }}
           >
             {cards.map((card, index) => {
               const isActive = index === active;
@@ -112,10 +158,11 @@ export default function HomeProjects() {
               return (
                 <article
                   key={card.id}
-                  className={`relative shrink-0 overflow-hidden rounded-lg transition-[width,height] duration-300 ease-out ${
-                    isActive ? "h-[502px]" : "h-[436px]"
-                  }`}
-                  style={{ width: isActive ? ACTIVE_WIDTH : CARD_WIDTH }}
+                  className="relative shrink-0 overflow-hidden rounded-lg transition-[width,height] duration-300 ease-out"
+                  style={{
+                    width: isActive ? metrics.activeWidth : metrics.cardWidth,
+                    height: isActive ? metrics.activeHeight : metrics.cardHeight,
+                  }}
                 >
                   <img
                     src={card.image}
@@ -132,14 +179,14 @@ export default function HomeProjects() {
                     }`}
                   />
                   <div
-                    className={`absolute inset-x-0 px-6 ${
-                      isActive ? "top-5" : "bottom-6"
+                    className={`absolute inset-x-0 px-4 sm:px-6 ${
+                      isActive ? "top-4 sm:top-5" : "bottom-4 sm:bottom-6"
                     }`}
                   >
-                    <h3 className="line-clamp-3 text-[26px] font-bold uppercase leading-[1.2] text-white">
+                    <h3 className="line-clamp-3 text-[20px] font-bold uppercase leading-[1.2] text-white sm:text-[26px]">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-[22px] leading-tight text-white/90">
+                    <p className="mt-2 text-[16px] leading-tight text-white/90 sm:text-[22px]">
                       {card.location}
                     </p>
                   </div>

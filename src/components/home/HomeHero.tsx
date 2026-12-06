@@ -10,19 +10,19 @@ export default function HomeHero() {
         className="absolute inset-0 -z-10 h-full w-full object-cover object-left md:object-center"
       />
 
-      <div className="container-page grid gap-10 pb-16 pt-10 md:h-[704px] md:grid-cols-[560px_1fr] md:items-start md:gap-0 md:pb-0 md:pt-[41px]">
-        <div className="md:pl-4">
-          <h1 className="font-display text-[75px] font-bold leading-[64px] tracking-[0.002em] text-primary-element-100">
+      <div className="container-page grid gap-10 pb-12 pt-10 lg:min-h-[704px] lg:grid-cols-[560px_1fr] lg:items-start lg:gap-0 lg:pb-0 lg:pt-[41px]">
+        <div className="lg:pl-4">
+          <h1 className="font-display text-[40px] font-bold leading-[38px] tracking-[0.002em] text-primary-element-100 sm:text-[56px] sm:leading-[52px] lg:text-[75px] lg:leading-[64px]">
             {hero.title[0]}
             <br />
-            <span className="font-serif text-[65px] font-normal italic text-[#6f7683]">
+            <span className="font-serif text-[34px] font-normal italic text-[#6f7683] sm:text-[48px] lg:text-[65px]">
               {hero.title[1]}
             </span>
             <br />
             {hero.title[2]}
           </h1>
 
-          <p className="mt-5 max-w-[512px] text-[17px] leading-[28px] text-[#555f6d]">
+          <p className="mt-5 max-w-[512px] text-[15px] leading-[26px] text-[#555f6d] sm:text-[17px] sm:leading-[28px]">
             {hero.intro}
           </p>
 
@@ -49,16 +49,16 @@ export default function HomeHero() {
           </a>
         </div>
 
-        <div className="grid w-full max-w-[400px] grid-cols-2 gap-x-[22px] gap-y-[15px] md:ml-auto md:mr-[9px] md:shrink-0">
+        <div className="grid w-full max-w-[400px] grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-x-[22px] sm:gap-y-[15px] lg:ml-auto lg:mr-[9px] lg:shrink-0">
           {heroStats.map((stat) => (
             <div
               key={stat.value}
-              className="relative h-[128px] rounded-[4px] bg-[#9aa1aa]/95 backdrop-blur-[2px] px-[26px] pt-[17px]"
+              className="relative h-[104px] rounded-[4px] bg-[#9aa1aa]/95 px-3 pt-3 backdrop-blur-[2px] sm:h-[128px] sm:px-[26px] sm:pt-[17px]"
             >
-              <p className="text-[42px] font-bold leading-[42px] text-primary-element-100">
+              <p className="text-[26px] font-bold leading-none text-primary-element-100 sm:text-[42px] sm:leading-[42px]">
                 {stat.value}
               </p>
-              <p className="absolute bottom-[22px] left-[26px] whitespace-pre-line text-[12px] font-bold uppercase leading-[19px] tracking-[0.05em] text-white">
+              <p className="absolute bottom-3 left-3 whitespace-pre-line text-[9px] font-bold uppercase leading-[12px] tracking-[0.03em] text-white sm:bottom-[22px] sm:left-[26px] sm:text-[12px] sm:leading-[19px] sm:tracking-[0.05em]">
                 {stat.label}
               </p>
             </div>

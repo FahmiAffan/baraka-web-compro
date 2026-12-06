@@ -3,7 +3,7 @@
 
 # Learned in this project
 
-- Lint / type check: `npm run build 2>&1 | Select-Object -Last 12; npm run lint 2>&1 | Select-Object -Last 12` works here (passed 1x, last 2026-12-01). Use it to verify changes.
-- Lint / type check: `npm run build 2>&1 | Select-Object -Last 6; npm run lint 2>&1 | Select-Object -Last 6` works here (passed 1x, last 2026-12-01). Use it to verify changes.
+- Lint / type check: `npm run build 2>&1 | Select-Object -Last 8; npm run lint 2>&1 | Select-Object -Last 8` works here (passed 5x, last 2026-12-06). Use it to verify changes.
+- Lint / type check: `npm run build 2>&1 | Select-Object -Last 12; npm run lint 2>&1 | Select-Object -Last 12` works here (passed 2x, last 2026-12-06). Use it to verify changes.
 - Build: `npm run build 2>&1 | Select-Object -Last 12` works here (passed 1x, last 2026-12-01). Use it to verify changes.
 - Build: `npm run build 2>&1 | Select-Object -Last 30` works here (passed 1x, last 2026-12-01). Use it to verify changes.

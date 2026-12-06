@@ -20,22 +20,22 @@ function Chevron() {
 
 export default function HomeAbout() {
   return (
-    <section id="about" className="bg-primary-element-120 pb-[76px] pt-[64px]">
-      <div className="container-page grid items-start gap-14 md:grid-cols-[564px_564px] md:justify-between">
+    <section id="about" className="bg-primary-element-120 pb-12 pt-12 md:pb-[76px] md:pt-[64px]">
+      <div className="container-page grid items-start gap-10 lg:grid-cols-2 lg:justify-between lg:gap-14">
         <div>
           <SectionLabel>About Us</SectionLabel>
 
-          <h2 className="mt-[33px] font-heading text-[40px] font-bold leading-[50px] tracking-[-0.014em] text-white">
+          <h2 className="mt-6 font-heading text-[28px] font-bold leading-[34px] tracking-[-0.014em] text-white sm:text-[34px] sm:leading-[42px] md:mt-[33px] md:text-[40px] md:leading-[50px]">
             {about.title[0]}
-            <br />
+            <br className="hidden sm:block" />{" "}
             {about.title[1]}
           </h2>
 
-          <p className="mt-4 max-w-[552px] text-[17px] leading-[28px] text-[#94a3b8]">
+          <p className="mt-4 max-w-[552px] text-[15px] leading-[26px] text-[#94a3b8] sm:text-[17px] sm:leading-[28px]">
             {about.intro}
           </p>
 
-          <div className="mt-[15px] max-w-[480px] border-t border-white/15">
+          <div className="mt-[15px] w-full max-w-[480px] border-t border-white/15">
             {aboutPoints.map((point) => (
               <details key={point.title} className="group border-b border-white/15 last:border-b-0">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-[10px] text-[18px] leading-[27px] font-semibold text-white [&::-webkit-details-marker]:hidden">
@@ -76,7 +76,7 @@ export default function HomeAbout() {
           src={about.image}
           alt={about.imageAlt}
           loading="lazy"
-          className="h-[240px] w-full object-cover md:mt-[135px] md:mr-[6px] md:h-[320px] md:w-[566px]"
+          className="h-[240px] w-full object-cover sm:h-[320px] lg:mt-[135px] lg:w-[566px] lg:max-w-full"
         />
       </div>
     </section>
