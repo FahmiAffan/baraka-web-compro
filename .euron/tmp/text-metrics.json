@@ -1,0 +1,22 @@
+{
+ "defTitle": {
+  "insetLeft": 0,
+  "topInBar": 0,
+  "glyphH": 90,
+  "width": 200,
+  "barH": 90,
+  "centerOffsetInBar": 0
+ },
+ "hovTitle": {
+  "insetLeft": 34,
+  "top": 101,
+  "glyphH": 24,
+  "width": 167
+ },
+ "hovLine2": {
+  "insetLeft": 34,
+  "top": 160,
+  "glyphH": 21,
+  "width": 183
+ }
+}

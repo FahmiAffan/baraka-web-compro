@@ -15,21 +15,35 @@ export default function HomeServices() {
           {services.map((service) => (
             <article
               key={service.title}
-              className="relative aspect-[286/487] overflow-hidden rounded-[4px] bg-primary-element-90"
+              tabIndex={0}
+              className="group relative aspect-[290/489] overflow-hidden rounded-[10px] bg-primary-element-90 transition-shadow duration-300 ease-out hover:shadow-[0_18px_40px_-18px_rgba(9,19,33,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-element-120/40 focus-visible:ring-offset-2"
             >
               <img
                 src={service.image}
                 alt={service.title}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.03] group-hover:blur-[2px] group-focus-visible:scale-[1.03] group-focus-visible:blur-[2px]"
               />
+              {/* Scrim gelap netral saat hover/focus, mengikuti card-hover.png. */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[130px] bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+                className="absolute inset-0 bg-black/45 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
               />
-              <h3 className="absolute inset-x-0 bottom-4 px-4 text-[17px] font-bold leading-[20px] text-white sm:bottom-[31px] sm:px-[34px] sm:text-[22px] sm:leading-[26px] lg:text-[26px] lg:leading-[28px]">
-                {service.title}
-              </h3>
+              {/* State hover: judul lalu deskripsi di kiri atas (card-hover.png). */}
+              <div className="pointer-events-none absolute inset-0 pl-[11.5%] pr-[6%] pt-[22.4%] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100">
+                <h3 className="font-heading text-[16px] font-bold leading-[20px] text-white sm:text-[18px] sm:leading-[22px] md:text-[20px] md:leading-[24px] lg:text-[20px] lg:leading-[24px] xl:text-[25px] xl:leading-[30px]">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-[11px] leading-[17px] text-white/90 sm:text-[13px] sm:leading-[20px] md:text-[17px] md:leading-[26px] lg:text-[17px] lg:leading-[26px] xl:mt-6 xl:text-[22px] xl:leading-[36px]">
+                  {service.description}
+                </p>
+              </div>
+              {/* State default: bar kaca gelap di bawah dengan judul (card-default.png). */}
+              <div className="absolute inset-x-0 bottom-0 flex h-[18.4%] items-center bg-[#1f2226]/55 pl-[11.5%] pr-[6%] backdrop-blur-md transition-opacity duration-300 ease-out group-hover:opacity-0 group-focus-visible:opacity-0">
+                <h3 className="font-heading text-[15px] font-bold leading-[19px] text-white sm:text-[20px] sm:leading-[24px] md:text-[22px] md:leading-[26px] lg:text-[20px] lg:leading-[24px] xl:text-[25px] xl:leading-[30px]">
+                  {service.title}
+                </h3>
+              </div>
             </article>
           ))}
         </div>

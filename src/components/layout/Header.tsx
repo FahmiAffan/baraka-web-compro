@@ -8,15 +8,15 @@ const navItems: { key: NavKey; label: string; to: string }[] = [
   { key: "about", label: "About Us", to: "/#about" },
   { key: "services", label: "Our Services", to: "/#services" },
   { key: "projects", label: "Our Projects", to: "/#projects" },
-  { key: "teams", label: "Our Teams", to: "/#teams" },
+  // { key: "teams", label: "Our Teams", to: "/#teams" },
 ];
 
 /** Urutan section di Home (sesuai urutan render) untuk menentukan tab aktif. */
 const homeSections: { key: NavKey; id: string }[] = [
-  { key: "services", id: "services" },
   { key: "about", id: "about" },
+  { key: "services", id: "services" },
   { key: "projects", id: "projects" },
-  { key: "teams", id: "teams" },
+  // { key: "teams", id: "teams" },
 ];
 
 /**

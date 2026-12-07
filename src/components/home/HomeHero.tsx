@@ -28,9 +28,14 @@ export default function HomeHero() {
 
           <a
             href={hero.cta.href}
-            className="mt-[18px] inline-flex items-center gap-[11px] text-[17px] font-semibold text-primary-element-100"
+            className="group relative mt-[18px] inline-flex items-center gap-[11px] overflow-hidden rounded-full py-1.5 pr-6 text-[17px] font-semibold text-primary-element-100 transition-colors duration-300 hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-element-120/60 focus-visible:ring-offset-2"
           >
-            <span className="grid size-[56px] shrink-0 place-items-center rounded-full bg-primary-element-120 text-white">
+            {/* Latar gelap mulai dari lingkaran ikon lalu melebar (slide x) memenuhi seluruh tombol. */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 w-[56px] rounded-full bg-primary-element-120 transition-[width] duration-500 ease-out group-hover:w-full group-focus-visible:w-full"
+            />
+            <span className="relative z-10 grid size-[56px] shrink-0 place-items-center rounded-full text-white transition-transform duration-500 ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1">
               <svg
                 viewBox="0 0 24 24"
                 aria-hidden="true"
@@ -45,7 +50,7 @@ export default function HomeHero() {
                 <path d="m13 6 6 6-6 6" />
               </svg>
             </span>
-            {hero.cta.label}
+            <span className="relative z-10">{hero.cta.label}</span>
           </a>
         </div>
 

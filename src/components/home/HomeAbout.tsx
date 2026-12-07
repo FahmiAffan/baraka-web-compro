@@ -1,12 +1,15 @@
+import { useState } from "react";
 import SectionLabel from "./SectionLabel";
-import { about, aboutPoints } from "../../content/home";
+import { about, aboutPoints, type AboutPoint } from "../../content/home";
 
-function Chevron() {
+function Chevron({ open }: { open: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className="size-5 shrink-0 text-white/70 transition-transform group-open:rotate-180"
+      className={`size-5 shrink-0 text-white/70 transition-transform duration-300 ease-out ${
+        open ? "rotate-180" : ""
+      }`}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
@@ -18,7 +21,58 @@ function Chevron() {
   );
 }
 
+/** Item collapsible dengan tinggi panel dianimasikan (grid-rows 0fr -> 1fr). */
+function PointItem({
+  point,
+  index,
+  open,
+  onToggle,
+}: {
+  point: AboutPoint;
+  index: number;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const panelId = `about-point-panel-${index}`;
+
+  return (
+    <div className="border-b border-white/15 last:border-b-0">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="flex w-full cursor-pointer items-center justify-between gap-6 py-[10px] text-left text-[18px] leading-[27px] font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+      >
+        {point.title}
+        <Chevron open={open} />
+      </button>
+      <div
+        id={panelId}
+        aria-hidden={!open}
+        className={`grid transition-all duration-300 ease-out ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="pb-3 text-[15px] leading-[24px] text-[#94a3b8]">
+            {point.body}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function HomeAbout() {
+  const [openPoints, setOpenPoints] = useState<string[]>([]);
+
+  const togglePoint = (title: string) => {
+    setOpenPoints((prev) =>
+      prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]
+    );
+  };
+
   return (
     <section id="about" className="bg-primary-element-120 pb-12 pt-12 md:pb-[76px] md:pt-[64px]">
       <div className="container-page grid items-start gap-10 lg:grid-cols-2 lg:justify-between lg:gap-14">
@@ -36,16 +90,14 @@ export default function HomeAbout() {
           </p>
 
           <div className="mt-[15px] w-full max-w-[480px] border-t border-white/15">
-            {aboutPoints.map((point) => (
-              <details key={point.title} className="group border-b border-white/15 last:border-b-0">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-[10px] text-[18px] leading-[27px] font-semibold text-white [&::-webkit-details-marker]:hidden">
-                  {point.title}
-                  <Chevron />
-                </summary>
-                <p className="pb-3 text-[15px] leading-[24px] text-[#94a3b8]">
-                  {point.body}
-                </p>
-              </details>
+            {aboutPoints.map((point, index) => (
+              <PointItem
+                key={point.title}
+                point={point}
+                index={index}
+                open={openPoints.includes(point.title)}
+                onToggle={() => togglePoint(point.title)}
+              />
             ))}
           </div>
 

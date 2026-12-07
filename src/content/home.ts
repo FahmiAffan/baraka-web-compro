@@ -10,6 +10,7 @@ export type HeroStat = {
 
 export type Service = {
   title: string;
+  description: string;
   image: string;
 };
 
@@ -35,13 +36,30 @@ export const servicesIntro =
   "We provide end-to-end engineering and construction consulting services that cover planning, design, supervision, and regulatory support. Backed by experienced professionals and a proven track record across diverse industries, we deliver solutions that ensure quality, efficiency, safety, and long-term value for every project.";
 
 export const services: Service[] = [
-  { title: "Interior Design", image: "/images/home/service-interior.jpg" },
-  { title: "Arsitektur", image: "/images/home/service-architecture.jpg" },
+  {
+    title: "Interior Design",
+    description:
+      "Space planning, material selection, and detailing for comfortable, functional interiors that match your identity.",
+    image: "/images/home/service-interior.jpg",
+  },
+  {
+    title: "Arsitektur",
+    description:
+      "Architectural design from concept to construction drawings, aligned with site conditions, budget, and regulations.",
+    image: "/images/home/service-architecture.jpg",
+  },
   {
     title: "Construction & Renovate",
+    description:
+      "Construction and renovation supervision that keeps quality, cost, schedule, and work safety on track.",
     image: "/images/home/service-construction.jpg",
   },
-  { title: "3D Rendering", image: "/images/home/service-3d.jpg" },
+  {
+    title: "3D Rendering",
+    description:
+      "Realistic 3D visualisation and animation so you can see the final result before construction begins.",
+    image: "/images/home/service-3d.jpg",
+  },
 ];
 
 export const about = {
