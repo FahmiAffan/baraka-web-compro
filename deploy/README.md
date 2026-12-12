@@ -192,8 +192,50 @@ git add -A && git commit -m "fix: ..." && git push
 
 ## 8. Update rilis berikutnya
 
-Dari laptop: ubah kode → jalankan `deploy.ps1` / `deploy.sh` lagi. Dari VM: langkah 3–4
-di atas. Tidak ada service Node yang perlu di-restart.
+Dari laptop: ubah kode → jalankan `deploy.ps1` / `deploy.sh` lagi. Dari VM:
+`~/baraka-web-compro/deploy/publish.sh` (git pull → npm ci → build → rsync). Tidak ada
+service Node yang perlu di-restart.
+
+## 9. CMS (Content Manager) di `/admin/`
+
+CMS memakai **Sveltia CMS** (`public/admin/index.html`, versi dipin ke `@sveltia/cms@5.7.4`)
+dengan backend **GitHub + personal access token** (`public/admin/config.yml`), sehingga
+**tidak perlu OAuth proxy maupun domain sendiri**. CMS menulis ke repo GitHub, bukan ke VM.
+
+**Satu syarat penting:** Sveltia CMS hanya berjalan di **HTTPS atau localhost**. Situs ini
+masih HTTP di IP LAN (`http://192.168.17.183`), jadi membuka `/admin/` langsung akan
+menampilkan halaman pemberitahuan (bukan CMS). Buka lewat tunnel SSH:
+
+```bash
+ssh -L 8080:localhost:80 admin-mvm@192.168.17.183
+# lalu di browser: http://localhost:8080/admin/
+```
+
+Langkah memakai CMS:
+
+1. Buat GitHub token (fine-grained): Settings → Developer settings → Personal access tokens
+   → **Contents: Read and write** untuk repo `FahmiAffan/baraka-web-compro`.
+2. Buka `http://localhost:8080/admin/` → **Sign In with Token** → tempel token.
+3. Edit **Our Projects** / **Our Teams** → **Save** (commit ke branch `main`).
+4. Publish ke VM:
+
+   ```bash
+   ~/baraka-web-compro/deploy/publish.sh
+   ```
+
+   atau dari laptop: `git pull && .\deploy\deploy.ps1 -Target admin-mvm@192.168.17.183`.
+
+Setelah domain + HTTPS terpasang (`certbot`), CMS bisa dibuka langsung di
+`https://domain-anda/admin/` tanpa tunnel.
+
+Catatan konten:
+
+- **Our Projects** (`src/content/our_projects/*.md`) tampil di section Projects; field
+  `image` boleh kosong → memakai gambar pengganti `/images/project-photo.png`.
+- **Our Teams** (`src/content/our_teams/*.md`) ditulis CMS, tetapi section-nya sedang
+  dinonaktifkan di `src/pages/home/HomePage.tsx` (`<HomeTeams />` dikomentari), jadi belum
+  tampil di halaman. Buka komentar baris itu bila ingin menampilkannya.
+- Home (hero/services/about) masih di `src/content/home.ts`, belum ada di config CMS.
 
 ## Alternatif: build di dalam VM
 

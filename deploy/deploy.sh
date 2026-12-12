@@ -27,10 +27,15 @@ if [ ! -f dist/index.html ]; then
   exit 1
 fi
 
-echo "==> Sinkron ke $DEPLOY_HOST:$DEPLOY_PATH"
-ssh "$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH'"
-# --delete membuang aset build lama; index.html diganti setiap deploy.
-rsync -az --delete --chmod=D755,F644 dist/ "$DEPLOY_HOST:$DEPLOY_PATH/"
+echo "==> Upload ke $DEPLOY_HOST"
+ssh "$DEPLOY_HOST" "rm -rf /tmp/baraka-dist && mkdir -p /tmp/baraka-dist"
+rsync -az --delete --chmod=D755,F644 dist/ "$DEPLOY_HOST:/tmp/baraka-dist/"
+scp deploy/remote-activate.sh "$DEPLOY_HOST:/tmp/baraka-remote-activate.sh"
+
+# Staging + swap: situs lama baru diganti setelah isi build terbukti lengkap,
+# dan deploy berhenti lebih awal bila disk server hampir penuh.
+echo "==> Aktifkan di $DEPLOY_PATH"
+ssh "$DEPLOY_HOST" "WEB_ROOT='$DEPLOY_PATH' bash /tmp/baraka-remote-activate.sh --from /tmp/baraka-dist; rc=\$?; rm -rf /tmp/baraka-dist /tmp/baraka-remote-activate.sh; exit \$rc"
 
 if [ "$RELOAD" = "1" ]; then
   echo "==> Reload nginx"

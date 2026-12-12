@@ -42,14 +42,16 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "tar gagal" }
 
     Write-Host "==> Upload ke $Target"
-    ssh $Target "mkdir -p '$DeployPath'"
-    if ($LASTEXITCODE -ne 0) { throw "ssh ke $Target gagal" }
     scp $archive "${Target}:/tmp/baraka-web-compro.tar.gz"
     if ($LASTEXITCODE -ne 0) { throw "scp gagal" }
+    scp (Join-Path $PSScriptRoot "remote-activate.sh") "${Target}:/tmp/baraka-remote-activate.sh"
+    if ($LASTEXITCODE -ne 0) { throw "scp remote-activate.sh gagal" }
 
-    Write-Host "==> Ekstrak ke $DeployPath"
-    ssh $Target "find '$DeployPath' -mindepth 1 -delete && tar -xzf /tmp/baraka-web-compro.tar.gz -C '$DeployPath' && rm -f /tmp/baraka-web-compro.tar.gz"
-    if ($LASTEXITCODE -ne 0) { throw "ekstrak gagal" }
+    # Staging + swap di server: situs lama baru diganti setelah isi build terbukti lengkap,
+    # dan deploy berhenti lebih awal bila disk server hampir penuh.
+    Write-Host "==> Aktifkan di $DeployPath"
+    ssh $Target "WEB_ROOT='$DeployPath' bash /tmp/baraka-remote-activate.sh --archive /tmp/baraka-web-compro.tar.gz; rc=`$?; rm -f /tmp/baraka-web-compro.tar.gz /tmp/baraka-remote-activate.sh; exit `$rc"
+    if ($LASTEXITCODE -ne 0) { throw "aktivasi gagal (lihat pesan di atas)" }
 
     if ($Reload) {
         Write-Host "==> Reload nginx"
@@ -57,7 +59,8 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "reload nginx gagal" }
     }
 
-    Write-Host "==> Selesai. Cek home dan /our-projects di browser."}
+    Write-Host "==> Selesai. Cek home dan /our-projects di browser."
+}
 finally {
     if (Test-Path (Join-Path $root "dist.tar.gz")) { Remove-Item (Join-Path $root "dist.tar.gz") }
     Pop-Location
