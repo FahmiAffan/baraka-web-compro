@@ -15,10 +15,15 @@
 </head>
 <body>
   <!--
-    Sveltia CMS hanya berjalan di HTTPS atau localhost. Situs ini masih diakses lewat
-    http://IP-LAN, jadi CMS dimuat hanya bila halaman dibuka lewat tunnel localhost:
-        ssh -L 8080:localhost:80 admin-mvm@192.168.17.183
-        lalu buka http://localhost:8080/admin/
+    Sveltia CMS hanya berjalan di HTTPS atau localhost. Situs ini diakses lewat IP-LAN
+    (HTTP biasa), jadi CMS hanya dimuat bila halaman dibuka lewat HTTPS:
+      - Cloudflare Tunnel (dipakai sekarang):
+            ~/baraka-web-compro/deploy/cloudflare-tunnel.sh --status
+            lalu buka https://<url>.trycloudflare.com/admin/
+      - atau tunnel SSH lokal:
+            ssh -L 8080:localhost:80 admin-mvm@192.168.17.183
+            lalu buka http://localhost:8080/admin/
+    Selain itu halaman menampilkan petunjuk di bawah, bukan layar error.
   -->
   <div id="cms-root"></div>
   <script>
@@ -30,16 +35,31 @@
         return;
       }
 
-      document.body.innerHTML =
-        '<div class="notice">' +
-        "<h1>Content Manager tidak bisa diakses lewat alamat ini</h1>" +
-        "<p>Sveltia CMS hanya berjalan di <strong>HTTPS</strong> atau <strong>localhost</strong>. " +
-        "Halaman ini sedang dibuka lewat HTTP biasa (" + window.location.origin + ").</p>" +
-        "<p>Buka lewat tunnel SSH dari komputer Anda:</p>" +
-        "<pre>ssh -L 8080:localhost:80 admin-mvm@192.168.17.183</pre>" +
-        "<p>lalu akses <code>http://localhost:8080/admin/</code>.</p>" +
-        "<p>Setelah domain dan HTTPS terpasang (certbot), alamat ini dapat dibuka langsung.</p>" +
-        "</div>";
+      var notice = document.createElement("div");
+      notice.className = "notice";
+
+      // textContent, bukan innerHTML: origin/URL tidak pernah di-parse sebagai HTML.
+      function add(tag, text) {
+        var el = document.createElement(tag);
+        el.textContent = text;
+        notice.appendChild(el);
+        return el;
+      }
+
+      add("h1", "Content Manager tidak bisa diakses lewat alamat ini");
+      add(
+        "p",
+        "Sveltia CMS hanya berjalan di HTTPS atau localhost. Halaman ini sedang dibuka " +
+          "lewat HTTP biasa (" + window.location.origin + ")."
+      );
+      add("p", "Buka lewat HTTPS Cloudflare Tunnel, lalu cek URL-nya:");
+      add("pre", "~/baraka-web-compro/deploy/cloudflare-tunnel.sh --status");
+      add("p", "Pakai URL https://<nama>.trycloudflare.com yang tampil, tambahkan /admin/.");
+      add("p", "Atau tanpa tunnel publik, teruskan port lewat SSH dari komputer Anda:");
+      add("pre", "ssh -L 8080:localhost:80 admin-mvm@192.168.17.183");
+      add("p", "lalu buka http://localhost:8080/admin/");
+
+      document.body.replaceChildren(notice);
     })();
   </script>
 </body>

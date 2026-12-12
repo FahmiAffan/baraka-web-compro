@@ -237,6 +237,58 @@ Catatan konten:
   tampil di halaman. Buka komentar baris itu bila ingin menampilkannya.
 - Home (hero/services/about) masih di `src/content/home.ts`, belum ada di config CMS.
 
+## 10. Akses dari internet: Cloudflare Tunnel
+
+VM ini hanya punya alamat privat (`192.168.17.183`), jadi dari internet tidak bisa diakses
+tanpa port forwarding atau tunnel. Dipakai **Cloudflare Tunnel** (`deploy/cloudflare-tunnel.sh`),
+yang membuka koneksi **keluar** dari VM — tidak perlu IP publik, tidak perlu buka port di
+router, dan tetap jalan di ISP CGNAT. `cloudflared` dipasang sebagai binary di
+`~/.local/bin` (tanpa sudo).
+
+### Quick tunnel (uji, tanpa akun, tanpa domain)
+
+```bash
+ssh admin-mvm@192.168.17.183
+~/baraka-web-compro/deploy/cloudflare-tunnel.sh          # unduh cloudflared + jalankan tunnel
+~/baraka-web-compro/deploy/cloudflare-tunnel.sh --status # URL yang sedang aktif
+~/baraka-web-compro/deploy/cloudflare-tunnel.sh --stop   # hentikan
+```
+
+URL acak `https://xxx.trycloudflare.com` ditulis ke `~/cloudflared-quick.url`, log di
+`~/cloudflared-quick.log`. Tunnel berjalan dengan `setsid nohup` sehingga tetap hidup
+setelah SSH ditutup, **tetapi URL berganti setiap kali dijalankan ulang** dan tidak ada SLA —
+hanya untuk uji coba / demo.
+
+Karena sudah HTTPS, CMS bisa dibuka langsung di `https://xxx.trycloudflare.com/admin/`
+(tidak perlu tunnel SSH localhost lagi). Perlu diingat: siapa pun yang tahu URL itu bisa
+membuka halaman login CMS.
+
+### Named tunnel (permanen, butuh domain)
+
+1. Pindahkan domain ke Cloudflare (NS di registrar → nameserver Cloudflare).
+2. Login sekali, interaktif, buka URL yang muncul di browser:
+
+   ```bash
+   ~/.local/bin/cloudflared tunnel login
+   ```
+
+3. Buat tunnel + DNS + config (skrip menulis `~/.cloudflared/config.yml` dan unit systemd user):
+
+   ```bash
+   ~/baraka-web-compro/deploy/cloudflare-tunnel.sh --named baraka.domainanda.com
+   systemctl --user enable --now cloudflared
+   ```
+
+4. Agar service user tetap jalan tanpa login, minta admin menyalakan linger:
+
+   ```bash
+   sudo loginctl enable-linger admin-mvm
+   ```
+
+Hasil: `https://baraka.domainanda.com` permanen, TLS diurus Cloudflare, nginx tetap di
+port 80 lokal. Setelah itu batasi `/admin/` dengan **Cloudflare Access** (gratis sampai
+50 user) supaya panel CMS tidak terbuka untuk umum.
+
 ## Alternatif: build di dalam VM
 
 Kalau lebih suka build di server (mis. untuk cron/CI):
