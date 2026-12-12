@@ -16,11 +16,12 @@ sudo apt update && sudo apt upgrade -y
 sudo apt install -y nginx rsync ufw
 ```
 
-Firewall (port 80/443 untuk situs, 22 untuk SSH):
+Firewall (port 8080 untuk situs ini, 22 untuk SSH). Port 80/443 **tidak** dibuka di sini
+karena sudah dipakai Apache httpd:
 
 ```bash
 sudo ufw allow OpenSSH
-sudo ufw allow 'Nginx Full'
+sudo ufw allow 8080/tcp
 sudo ufw enable
 ```
 
@@ -33,17 +34,29 @@ sudo chown -R "$USER":"$USER" /var/www/baraka-web-compro
 
 ## 2. Pasang config nginx
 
-Dari mesin lokal (sesuaikan `ubuntu@IP_VM`):
+Dari mesin lokal (sesuaikan `admin-mvm@192.168.17.183`):
 
 ```bash
-scp deploy/nginx/baraka-web-compro.conf ubuntu@IP_VM:/tmp/
-ssh ubuntu@IP_VM
+scp deploy/nginx/baraka-web-compro.conf admin-mvm@192.168.17.183:/tmp/
+ssh admin-mvm@192.168.17.183
 sudo mv /tmp/baraka-web-compro.conf /etc/nginx/sites-available/baraka-web-compro
 sudo ln -sf /etc/nginx/sites-available/baraka-web-compro /etc/nginx/sites-enabled/
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t
 sudo systemctl reload nginx
 ```
+
+### Port: default 80, alternatif 8080
+
+Di VM (`192.168.17.183`) config ini sudah terpasang di **port 80** dan situs diakses di
+`http://192.168.17.183` (Apache tidak terpasang di VM ini; `systemctl is-active apache2` → inactive).
+
+Kalau port 80 ternyata dipakai service lain (mis. Apache httpd):
+
+- Ubah dua baris `listen 80; listen [::]:80;` menjadi `listen 8080; listen [::]:8080;`.
+- Hapus site nginx yang masih `listen 80` bila bentrok: `sudo rm -f /etc/nginx/sites-enabled/default`.
+- `sudo nginx -t && sudo systemctl reload nginx`, lalu `sudo ufw allow 8080/tcp`.
+- Situs pindah ke `http://IP_VM:8080`; cek bentrok dengan `sudo ss -ltnp | grep ':8080 '`.
 
 Config itu sudah menangani hal yang paling sering bikin SPA "tidak jalan" di produksi:
 
@@ -52,25 +65,28 @@ Config itu sudah menangani hal yang paling sering bikin SPA "tidak jalan" di pro
 - gzip + header keamanan dasar, file tersembunyi (`.env`, `.git`) diblokir.
 
 Kalau nanti ada domain, ganti `server_name _;` menjadi `server_name baraka.co.id;`.
+Untuk memakai port 80 lewat Apache, lihat bagian 6 (reverse proxy).
 
 ## 3. Deploy
 
 Windows (PowerShell, dari root project):
 
 ```powershell
-.\deploy\deploy.ps1 -Target ubuntu@IP_VM
+.\deploy\deploy.ps1 -Target admin-mvm@192.168.17.183
 ```
 
 Git Bash / WSL / Linux / macOS:
 
 ```bash
-DEPLOY_HOST=ubuntu@IP_VM ./deploy/deploy.sh
+DEPLOY_HOST=admin-mvm@192.168.17.183 ./deploy/deploy.sh
 ```
 
 Keduanya: `npm ci` → `npm run build` → upload isi `dist/` ke `/var/www/baraka-web-compro`
-(isi lama diganti) → `nginx -t` → `systemctl reload nginx`.
+(isi lama diganti). Tidak memakai sudo karena folder web dimiliki user deploy; nginx
+langsung menyajikan file baru. Tambahkan `-Reload` (PowerShell) atau `RELOAD=1` (bash)
+hanya bila config nginx di server ikut berubah — itu yang butuh sudo.
 
-Gunakan SSH key (`ssh-copy-id ubuntu@IP_VM`) agar tidak mengetik password tiap deploy.
+Gunakan SSH key (`ssh-copy-id admin-mvm@192.168.17.183`) agar tidak mengetik password tiap deploy.
 
 Optional variabel: `DEPLOY_PATH` (default `/var/www/baraka-web-compro`).
 
@@ -91,30 +107,93 @@ tanpa nilai API. Kalau API backend ada di VM yang sama, isi mis.
 ## 5. Verifikasi
 
 ```bash
-curl -I http://IP_VM/                 # 200, Content-Type: text/html
-curl -I http://IP_VM/our-projects     # 200 (harus index.html, bukan 404)
-curl -I http://IP_VM/assets/          # aset dari dist/assets
+curl -I http://192.168.17.183/                 # 200, Content-Type: text/html
+curl -I http://192.168.17.183/our-projects     # 200 (harus index.html, bukan 404)
+curl -I http://192.168.17.183/assets/          # aset dari dist/assets
 ```
 
 Cek di browser: halaman home tampil lengkap (font, gambar, style), lalu refresh di
 `/our-projects` — harus tetap tampil, tidak 404.
 
-## 6. HTTPS (bila sudah punya domain)
+## 6. Domain / HTTPS
 
-Arahkan DNS A record domain ke IP VM, lalu:
+Kalau nginx megang port 80 (kondisi VM ini), cukup:
 
 ```bash
 sudo apt install -y certbot python3-certbot-nginx
 sudo certbot --nginx -d baraka.co.id -d www.baraka.co.id
 ```
 
-Certbot mengubah config nginx (menambah `listen 443`, redirect 80→443) dan memperbarui
-sertifikat otomatis lewat systemd timer.
+Certbot menambah `listen 443 ssl`, redirect 80→443, dan memperbarui sertifikat otomatis.
+Arahkan DNS A record domain ke IP VM lebih dulu.
 
-## 7. Update rilis berikutnya
+Kalau port 80 dipakai Apache httpd (nginx dipindah ke 8080), pilih salah satu:
 
-Ubah kode → jalankan `deploy.ps1` / `deploy.sh` lagi. Tidak ada service Node yang perlu
-di-restart; `reload nginx` sudah cukup.
+**Opsi A — Apache reverse proxy (paling rapi, situs tetap di port 80/443).**
+Tambahkan virtual host Apache yang meneruskan ke nginx lokal:
+
+```apache
+<VirtualHost *:80>
+    ServerName baraka.co.id
+    ProxyPreserveHost On
+    ProxyPass / http://127.0.0.1:8080/
+    ProxyPassReverse / http://127.0.0.1:8080/
+</VirtualHost>
+```
+
+```bash
+sudo a2enmod proxy proxy_http
+sudo a2ensite baraka.conf
+sudo apache2ctl configtest && sudo systemctl reload apache2
+sudo apt install -y certbot python3-certbot-apache
+sudo certbot --apache -d baraka.co.id
+```
+
+TLS diurus Apache; nginx tetap di 8080 dan tidak perlu diubah.
+
+**Opsi B — biarkan di port 8080.** Tanpa domain, situs jalan di `http://IP_VM:8080`
+(http, tidak ada HTTPS). Kalau butuh HTTPS tanpa mengubah port 80, pakai
+`certbot certonly --webroot` (butuh port 80 sementara) atau DNS challenge, lalu arahkan
+`listen 8443 ssl;` di nginx.
+
+**Opsi C — subdomain langsung ke 8080.** Arahkan DNS `baraka.domain.com` → IP VM, dan
+gunakan reverse proxy Apache seperti Opsi A dengan `ServerName baraka.domain.com`.
+
+## 7. Edit & publish langsung di VM (alur terverifikasi)
+
+Kode sumber **tidak** boleh ditaruh di `/var/www/baraka-web-compro`: folder itu diisi
+ulang setiap deploy. Di VM ini sumbernya ada di `~/baraka-web-compro`, hasil build di
+`/var/www/baraka-web-compro`.
+
+```bash
+# 1. edit file (langsung di VM, atau lewat VS Code Remote-SSH)
+cd ~/baraka-web-compro
+nano src/components/home/HomeHero.tsx
+
+# 2. lihat hasil sambil edit (opsional)
+npm run dev -- --host 0.0.0.0     # buka http://192.168.17.183:5173
+
+# 3. build + lint
+npm run build                     # tsc -b && vite build
+npm run lint
+
+# 4. publish ke web root nginx (tanpa sudo: folder dimiliki admin-mvm)
+rsync -a --delete --chmod=D755,F644 dist/ /var/www/baraka-web-compro/
+```
+
+Tidak perlu restart/reload apa pun: nginx membaca file baru dari disk. Reload hanya
+perlu bila config di `/etc/nginx` berubah (butuh password sudo).
+
+Simpan perubahan ke Git supaya laptop dan VM tidak berbeda:
+
+```bash
+git add -A && git commit -m "fix: ..." && git push
+```
+
+## 8. Update rilis berikutnya
+
+Dari laptop: ubah kode → jalankan `deploy.ps1` / `deploy.sh` lagi. Dari VM: langkah 3–4
+di atas. Tidak ada service Node yang perlu di-restart.
 
 ## Alternatif: build di dalam VM
 
