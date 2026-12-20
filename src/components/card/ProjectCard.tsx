@@ -3,7 +3,7 @@ import type { Project } from "../../content/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-md border border-primary-element-20 bg-primary-element-0 shadow-[0_1px_2px_rgba(31,41,55,0.06)] transition-shadow hover:shadow-[0_6px_18px_rgba(31,41,55,0.12)]">
+    <article className="flex flex-col overflow-hidden rounded-md border border-primary-element-20 bg-primary-element-0 shadow-[0_1px_2px_rgba(54,1,11,0.06)] transition-shadow hover:shadow-[0_6px_18px_rgba(54,1,11,0.12)]">
       <img
         src={project.image}
         alt={project.title}
@@ -22,7 +22,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           </p>
         )}
 
-        <h3 className="line-clamp-2 min-h-10 text-body-lg font-bold text-primary-element-100">
+        <h3 className="line-clamp-2 min-h-10 text-body-lg font-bold text-red-darker">
           {project.title}
         </h3>
 
@@ -34,7 +34,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           <a
             href={`#project-${project.id}`}
             aria-label={`Lihat detail ${project.title}`}
-            className="grid size-7 place-items-center rounded-sm bg-secondary-element-utama text-primary-element-0 transition-colors hover:bg-secondary-element-60"
+            className="grid size-7 place-items-center rounded-sm bg-orange-normal text-primary-element-0 transition-colors hover:bg-brown-normal"
           >
             <svg
               viewBox="0 0 24 24"

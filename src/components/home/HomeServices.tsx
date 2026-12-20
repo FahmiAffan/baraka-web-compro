@@ -7,7 +7,7 @@ export default function HomeServices() {
       <div className="container-page">
         <SectionLabel>Our Services</SectionLabel>
 
-        <p className="mt-4 max-w-[1204px] text-[15px] leading-[26px] text-[#44474c] sm:text-[17px] sm:leading-[28px]">
+        <p className="mt-4 max-w-[1204px] text-[15px] leading-[26px] text-primary-element-70 sm:text-[17px] sm:leading-[28px]">
           {servicesIntro}
         </p>
 
@@ -16,7 +16,7 @@ export default function HomeServices() {
             <article
               key={service.title}
               tabIndex={0}
-              className="group relative aspect-[290/489] overflow-hidden rounded-[10px] bg-primary-element-90 transition-shadow duration-300 ease-out hover:shadow-[0_18px_40px_-18px_rgba(9,19,33,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-element-120/40 focus-visible:ring-offset-2"
+              className="group relative aspect-[290/489] overflow-hidden rounded-[10px] bg-primary-element-20 transition-shadow duration-300 ease-out hover:shadow-[0_18px_40px_-18px_rgba(54,1,11,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-darker/40 focus-visible:ring-offset-2"
             >
               <img
                 src={service.image}
@@ -39,7 +39,7 @@ export default function HomeServices() {
                 </p>
               </div>
               {/* State default: bar kaca gelap di bawah dengan judul (card-default.png). */}
-              <div className="absolute inset-x-0 bottom-0 flex h-[18.4%] items-center bg-[#1f2226]/55 pl-[11.5%] pr-[6%] backdrop-blur-md transition-opacity duration-300 ease-out group-hover:opacity-0 group-focus-visible:opacity-0">
+              <div className="absolute inset-x-0 bottom-0 flex h-[18.4%] items-center bg-red-darker/55 pl-[11.5%] pr-[6%] backdrop-blur-md transition-opacity duration-300 ease-out group-hover:opacity-0 group-focus-visible:opacity-0">
                 <h3 className="font-heading text-[15px] font-bold leading-[19px] text-white sm:text-[20px] sm:leading-[24px] md:text-[22px] md:leading-[26px] lg:text-[20px] lg:leading-[24px] xl:text-[25px] xl:leading-[30px]">
                   {service.title}
                 </h3>

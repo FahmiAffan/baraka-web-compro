@@ -55,7 +55,7 @@ function PointItem({
         }`}
       >
         <div className="overflow-hidden">
-          <p className="pb-3 text-[15px] leading-[24px] text-[#94a3b8]">
+          <p className="pb-3 text-[15px] leading-[24px] text-primary-element-40">
             {point.body}
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function HomeAbout() {
   };
 
   return (
-    <section id="about" className="bg-primary-element-120 pb-12 pt-12 md:pb-[76px] md:pt-[64px]">
+    <section id="about" className="bg-red-darker pb-12 pt-12 md:pb-[76px] md:pt-[64px]">
       <div className="container-page grid items-start gap-10 lg:grid-cols-2 lg:justify-between lg:gap-14">
         <div>
           <SectionLabel>About Us</SectionLabel>
@@ -85,7 +85,7 @@ export default function HomeAbout() {
             {about.title[1]}
           </h2>
 
-          <p className="mt-4 max-w-[552px] text-[15px] leading-[26px] text-[#94a3b8] sm:text-[17px] sm:leading-[28px]">
+          <p className="mt-4 max-w-[552px] text-[15px] leading-[26px] text-primary-element-40 sm:text-[17px] sm:leading-[28px]">
             {about.intro}
           </p>
 
@@ -105,7 +105,7 @@ export default function HomeAbout() {
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
-              className="size-11 shrink-0 text-[#22c55e]"
+              className="size-11 shrink-0 text-orange-normal"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.5"
@@ -117,7 +117,7 @@ export default function HomeAbout() {
               <p className="text-[20px] font-bold uppercase leading-[24px] text-white">
                 {about.certification.title}
               </p>
-              <p className="text-[19px] leading-[22px] text-[#94a3b8]">
+              <p className="text-[19px] leading-[22px] text-primary-element-40">
                 {about.certification.subtitle}
               </p>
             </div>

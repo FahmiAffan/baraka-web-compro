@@ -11,7 +11,7 @@ function initials(name: string) {
 
 export default function TeamCard({ member }: { member: TeamMember }) {
   return (
-    <article className="overflow-hidden rounded-md border border-primary-element-20 bg-primary-element-0 shadow-[0_1px_2px_rgba(31,41,55,0.06)] transition-shadow hover:shadow-[0_6px_18px_rgba(31,41,55,0.12)]">
+    <article className="overflow-hidden rounded-md border border-primary-element-20 bg-primary-element-0 shadow-[0_1px_2px_rgba(54,1,11,0.06)] transition-shadow hover:shadow-[0_6px_18px_rgba(54,1,11,0.12)]">
       {member.image ? (
         <img
           src={member.image}
@@ -28,10 +28,10 @@ export default function TeamCard({ member }: { member: TeamMember }) {
       )}
 
       <div className="flex flex-col gap-1 p-5">
-        <h3 className="text-body-lg font-bold text-primary-element-100">
+        <h3 className="text-body-lg font-bold text-red-darker">
           {member.name}
         </h3>
-        <p className="text-body-sm text-secondary-element-60">
+        <p className="text-body-sm text-brown-dark">
           {member.position}
         </p>
       </div>

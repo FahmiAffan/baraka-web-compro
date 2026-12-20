@@ -8,12 +8,12 @@ export default function HomeCompanyProfile() {
         <SectionLabel>{companyProfile.label}</SectionLabel>
 
         <div className="grid items-center gap-10 md:grid-cols-2">
-          <p className="max-w-[460px] text-[17px] leading-[28px] text-[#4b5563]">
+          <p className="max-w-[460px] text-[17px] leading-[28px] text-primary-element-70">
             {companyProfile.intro}
           </p>
 
           <div className="md:ml-[47px]">
-            <div className="aspect-video w-full max-w-[456px] rounded-lg bg-primary-element-90" />
+            <div className="aspect-video w-full max-w-[456px] rounded-lg bg-primary-element-20" />
           </div>
         </div>
       </div>

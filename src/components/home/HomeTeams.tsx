@@ -9,7 +9,7 @@ export default function HomeTeams() {
       <div className="container-page">
         <SectionLabel>Our Teams</SectionLabel>
 
-        <p className="mt-4 max-w-[720px] text-[15px] leading-[26px] text-[#44474c] sm:text-[17px] sm:leading-[28px]">
+        <p className="mt-4 max-w-[720px] text-[15px] leading-[26px] text-primary-element-70 sm:text-[17px] sm:leading-[28px]">
           Tim yang menangani desain, gambar kerja, pelaksanaan, dan visualisasi
           setiap project.
         </p>

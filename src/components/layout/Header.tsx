@@ -64,9 +64,9 @@ function useActiveNavKey(): NavKey | null {
 }
 
 function desktopLinkClass(isActive: boolean) {
-  return `relative py-1 text-body-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-secondary-element-40 after:transition-transform after:duration-300 ${isActive
-      ? "text-secondary-element-40 after:scale-x-100"
-      : "text-primary-element-20 after:scale-x-0 hover:text-secondary-element-30 hover:after:scale-x-100"
+  return `relative py-1 text-body-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-orange-normal after:transition-transform after:duration-300 ${isActive
+      ? "text-orange-normal after:scale-x-100"
+      : "text-primary-element-20 after:scale-x-0 hover:text-orange-light-active hover:after:scale-x-100"
     }`;
 }
 
@@ -94,7 +94,7 @@ export default function Header() {
   const activeKey = useActiveNavKey();
 
   return (
-    <header className="sticky top-0 z-50 bg-primary-element-110">
+    <header className="sticky top-0 z-50 bg-red-darker">
       <div className="mx-auto flex h-18 max-w-[1320px] items-center px-5">
         <Logo />
 
@@ -117,7 +117,7 @@ export default function Header() {
 
         <Link
           to="/#contact"
-          className="ml-8 hidden rounded-full border border-secondary-element-utama px-5 py-1.5 text-body-sm text-secondary-element-30 transition-colors hover:bg-secondary-element-utama hover:text-primary-element-0 md:inline-flex"
+          className="ml-8 hidden rounded-full border border-orange-normal px-5 py-1.5 text-body-sm text-orange-light-active transition-colors hover:bg-orange-normal hover:text-red-darker md:inline-flex"
         >
           Contact Us
         </Link>
@@ -155,7 +155,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-primary-element-100 md:hidden">
+        <div className="border-t border-red-dark md:hidden">
           <nav className="mx-auto flex max-w-[1320px] flex-col gap-1 px-5 py-4">
             {navItems.map((item) => {
               const isActive = activeKey === item.key;
@@ -167,7 +167,7 @@ export default function Header() {
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={`rounded px-2 py-2 text-body-sm ${isActive
-                      ? "bg-white/5 text-secondary-element-40"
+                      ? "bg-white/5 text-orange-normal"
                       : "text-primary-element-20"
                     }`}
                 >
@@ -178,7 +178,7 @@ export default function Header() {
             <Link
               to="/#contact"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full border border-secondary-element-utama px-4 py-2 text-center text-body-sm text-secondary-element-30"
+              className="mt-2 rounded-full border border-orange-normal px-4 py-2 text-center text-body-sm text-orange-light-active"
             >
               Contact Us
             </Link>

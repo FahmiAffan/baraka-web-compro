@@ -36,7 +36,7 @@ export default function OurProjectsPage() {
       <div className="container-page">
         <SectionLabel>Our Projects</SectionLabel>
 
-        <p className="mt-4 max-w-[720px] text-[15px] leading-[26px] text-[#44474c] sm:text-[17px] sm:leading-[28px]">
+        <p className="mt-4 max-w-[720px] text-[15px] leading-[26px] text-primary-element-70 sm:text-[17px] sm:leading-[28px]">
           Explore our projects that highlight years of expertise in engineering,
           architecture, and construction consulting.
         </p>

@@ -5,7 +5,7 @@ export default function HomeGratification() {
   return (
     <section
       id="credentials"
-      className="bg-[linear-gradient(135deg,#091321_0%,#0d1a2c_50%,#172d4d_100%)] pb-10 pt-12 md:pb-[47px] md:pt-[58px]"
+      className="bg-[linear-gradient(135deg,var(--color-red-darker)_0%,var(--color-violet-darker)_50%,var(--color-red-dark)_100%)] pb-10 pt-12 md:pb-[47px] md:pt-[58px]"
     >
       <div className="container-page grid items-start gap-10 lg:grid-cols-[minmax(0,561px)_1fr] lg:gap-0">
         <div>
@@ -17,15 +17,15 @@ export default function HomeGratification() {
             {gratification.title[1]}
           </h2>
 
-          <p className="mt-4 max-w-[380px] text-[15px] leading-[26px] text-[#94a3b8] sm:text-[17px] sm:leading-[28px]">
+          <p className="mt-4 max-w-[380px] text-[15px] leading-[26px] text-primary-element-40 sm:text-[17px] sm:leading-[28px]">
             {gratification.intro}
           </p>
 
-          <p className="mt-[21px] inline-flex max-w-full items-center gap-3 rounded-[6px] bg-[#ffede3] px-4 py-2 text-[15px] leading-[24px] text-[#7d0c02] sm:text-[17px] sm:leading-[28px]">
+          <p className="mt-[21px] inline-flex max-w-full items-center gap-3 rounded-[6px] bg-orange-light px-4 py-2 text-[15px] leading-[24px] text-red-dark sm:text-[17px] sm:leading-[28px]">
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
-              className="size-5 shrink-0 text-secondary-element-utama"
+              className="size-5 shrink-0 text-orange-normal"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.6"
@@ -40,8 +40,8 @@ export default function HomeGratification() {
           </p>
         </div>
 
-        <div className="mt-4 w-full max-w-[639px] bg-[linear-gradient(140deg,#232d3c_0%,#263954_100%)] px-5 py-8 sm:px-[33px] sm:pb-[35px] sm:pt-[54px] lg:justify-self-end">
-          <p className="text-[16px] uppercase leading-[20px] tracking-[0.02em] text-[#9aa4b4]">
+        <div className="mt-4 w-full max-w-[639px] bg-[linear-gradient(140deg,var(--color-violet-darker)_0%,var(--color-violet-dark)_100%)] px-5 py-8 sm:px-[33px] sm:pb-[35px] sm:pt-[54px] lg:justify-self-end">
+          <p className="text-[16px] uppercase leading-[20px] tracking-[0.02em] text-primary-element-40">
             {gratification.policy.label}
           </p>
           <p className="mt-4 text-[18px] font-bold leading-[24px] text-white">

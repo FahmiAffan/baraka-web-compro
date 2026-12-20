@@ -9,11 +9,11 @@ type SectionLabelProps = {
 export default function SectionLabel({ children, className = "" }: SectionLabelProps) {
   return (
     <p
-      className={`flex items-center gap-[13px] text-[26px] font-semibold leading-[36px] text-secondary-element-utama ${className}`}
+      className={`flex items-center gap-[13px] text-[26px] font-semibold leading-[36px] text-orange-normal ${className}`}
     >
       <span
         aria-hidden="true"
-        className="h-[49px] w-1 shrink-0 self-center bg-secondary-element-utama"
+        className="h-[49px] w-1 shrink-0 self-center bg-orange-normal"
       />
       <span className="whitespace-pre-line">{children}</span>
     </p>

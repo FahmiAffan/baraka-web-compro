@@ -62,11 +62,11 @@ function ArrowDeco() {
   return (
     <div aria-hidden="true" className="relative mt-[6px] h-[65px] w-[122px]">
       <span
-        className="absolute left-0 top-[5px] h-[60px] w-[90px] bg-[#c9cbce]"
+        className="absolute left-0 top-[5px] h-[60px] w-[90px] bg-primary-element-30"
         style={{ clipPath: "polygon(0 0, 100% 50%, 0 100%)" }}
       />
       <span
-        className="absolute left-[37px] top-0 h-[65px] w-[85px] bg-[#e8bd8e] opacity-75"
+        className="absolute left-[37px] top-0 h-[65px] w-[85px] bg-orange-light-active opacity-75"
         style={{ clipPath: "polygon(0 0, 100% 50%, 0 100%)" }}
       />
     </div>
@@ -90,7 +90,7 @@ function CircleButton({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className="grid size-[52px] place-items-center rounded-full bg-primary-element-120 text-white transition-colors hover:bg-primary-element-100 disabled:cursor-not-allowed disabled:opacity-40"
+      className="grid size-[52px] place-items-center rounded-full bg-red-darker text-white transition-colors hover:bg-red-dark disabled:cursor-not-allowed disabled:opacity-40"
     >
       <svg
         viewBox="0 0 24 24"
@@ -119,7 +119,7 @@ export default function HomeProjects() {
         <div className="md:pt-[114px]">
           <SectionLabel>{projectsSection.label}</SectionLabel>
 
-          <p className="mt-5 max-w-[256px] text-[15px] leading-[26px] text-[#4b5563] sm:text-[17px] sm:leading-[28px]">
+          <p className="mt-5 max-w-[256px] text-[15px] leading-[26px] text-primary-element-70 sm:text-[17px] sm:leading-[28px]">
             {projectsSection.intro}
           </p>
 
@@ -132,7 +132,7 @@ export default function HomeProjects() {
               disabled={active === 0}
               onClick={() => setActive((current) => Math.max(0, current - 1))}
             />
-            <p className="min-w-[90px] text-center text-[19px] font-semibold text-primary-element-110">
+            <p className="min-w-[90px] text-center text-[19px] font-semibold text-red-darker">
               {String(active + 1).padStart(2, "0")} Of {total}
             </p>
             <CircleButton

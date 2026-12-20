@@ -42,7 +42,7 @@ export default function Pagination({
         type="button"
         onClick={() => onChange(page - 1)}
         disabled={page === 1}
-        className={`${baseButton} text-primary-element-100 hover:bg-primary-element-10 disabled:cursor-not-allowed disabled:text-primary-element-40`}
+        className={`${baseButton} text-red-darker hover:bg-primary-element-10 disabled:cursor-not-allowed disabled:text-primary-element-40`}
       >
         Prev
       </button>
@@ -63,8 +63,8 @@ export default function Pagination({
             aria-current={item === page ? "page" : undefined}
             className={`${baseButton} ${
               item === page
-                ? "bg-primary-element-utama text-primary-element-0"
-                : "bg-primary-element-10 text-primary-element-100 hover:bg-primary-element-20"
+                ? "bg-red-normal text-primary-element-0"
+                : "bg-primary-element-10 text-red-darker hover:bg-primary-element-20"
             }`}
           >
             {item}
@@ -76,7 +76,7 @@ export default function Pagination({
         type="button"
         onClick={() => onChange(page + 1)}
         disabled={page === totalPages}
-        className={`${baseButton} bg-primary-element-10 text-primary-element-100 hover:bg-primary-element-20 disabled:cursor-not-allowed disabled:text-primary-element-40`}
+        className={`${baseButton} bg-primary-element-10 text-red-darker hover:bg-primary-element-20 disabled:cursor-not-allowed disabled:text-primary-element-40`}
       >
         Next
       </button>

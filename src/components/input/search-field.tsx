@@ -33,7 +33,7 @@ export default function SearchField({
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-11 w-full rounded-full border border-primary-element-20 bg-primary-element-0 pl-11 pr-4 text-body text-primary-element-100 placeholder:text-primary-element-50 focus:border-secondary-element-utama focus:outline-none focus:ring-2 focus:ring-secondary-element-20"
+        className="h-11 w-full rounded-full border border-primary-element-20 bg-primary-element-0 pl-11 pr-4 text-body text-red-darker placeholder:text-primary-element-50 focus:border-orange-normal focus:outline-none focus:ring-2 focus:ring-orange-light-active"
       />
     </div>
   );

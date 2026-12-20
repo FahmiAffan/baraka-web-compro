@@ -24,7 +24,7 @@ const addressLines = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-24 bg-primary-element-120 text-white">
+    <footer id="contact" className="scroll-mt-24 bg-red-darker text-white">
       <div className="container-page grid gap-10 pb-[66px] pt-[66px] md:grid-cols-[1fr_263px_91px] md:gap-0">
         <div>
           <h2 className="text-[20px] font-bold leading-[28px]">PT. Multi Design Konstruksindo</h2>
@@ -37,13 +37,13 @@ export default function Footer() {
           </p>
           <a
             href="tel:+622189910063"
-            className="mt-[5px] block text-[15px] leading-[28px] text-primary-element-20 hover:text-secondary-element-30"
+            className="mt-[5px] block text-[15px] leading-[28px] text-primary-element-20 hover:text-orange-light-active"
           >
             +62 852-8455-1435
           </a>
           <a
             href="mailto:multidesignk@gmail.com"
-            className="mt-[5px] block text-[15px] leading-[28px] text-primary-element-20 hover:text-secondary-element-30"
+            className="mt-[5px] block text-[15px] leading-[28px] text-primary-element-20 hover:text-orange-light-active"
           >
             admin@bintangartakara.com
           </a>
@@ -67,7 +67,7 @@ export default function Footer() {
               <li key={item.label}>
                 <Link
                   to={item.to}
-                  className="block text-[16px] leading-[30px] text-primary-element-20 hover:text-secondary-element-30"
+                  className="block text-[16px] leading-[30px] text-primary-element-20 hover:text-orange-light-active"
                 >
                   {item.label}
                 </Link>

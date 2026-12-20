@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DESIGN TOKENS — diambil dari src/context/color_palette.png
-   Primary  : navy / slate (header, footer, teks)
-   Secondary: orange (accent, tombol, link aktif)
-
-   Catatan: langkah 30 pada primary dan langkah 80 pada primary
-   di gambar nilainya sama dengan langkah sebelumnya, jadi kedua
-   langkah itu diinterpolasi agar tangga warnanya tetap mulus.
+   DESIGN TOKENS
+   Primary  : Red (#9a031e)   — header, footer, section gelap, teks, tombol
+   Accent   : Orange (#fb8b24) — label section, tombol, link aktif
+   Sekunder : Violet (#5f0f40) — panel / gradient gelap
+              Brown (#e36414)  — aksen hangat & hover
+   Netral   : primary-element-0 .. 60 (putih, border, teks abu)
    ============================================================ */
 
 @theme {
@@ -47,8 +46,7 @@
   --text-caption--line-height: 1.4;
   --text-caption--letter-spacing: 0.02em;
 
-  /* ---------- PRIMARY-ELEMENT ---------- */
-  --color-primary-element-utama: #1f2937;
+  /* ---------- Netral (tidak berubah) ---------- */
   --color-primary-element-0: #ffffff;
   --color-primary-element-10: #eaf1ff;
   --color-primary-element-20: #d9e3f6;
@@ -58,31 +56,60 @@
   --color-primary-element-60: #8791a3;
   --color-primary-element-70: #555f6f;
   --color-primary-element-80: #4a5361;
-  --color-primary-element-90: #3d4756;
-  --color-primary-element-100: #27313f;
-  --color-primary-element-110: #121c2a;
-  --color-primary-element-120: #0a1422;
 
-  /* ---------- SECONDARY-ELEMENT ---------- */
-  --color-secondary-element-utama: #d97706;
-  --color-secondary-element-0: #ffffff;
-  --color-secondary-element-10: #ffede3;
-  --color-secondary-element-20: #ffdcc3;
-  --color-secondary-element-30: #ffb77d;
-  --color-secondary-element-40: #fa9129;
-  --color-secondary-element-50: #d97707;
-  --color-secondary-element-60: #b56100;
-  --color-secondary-element-70: #904d00;
-  --color-secondary-element-80: #6e3900;
-  --color-secondary-element-90: #4d2600;
-  --color-secondary-element-100: #2f1500;
-  --color-secondary-element-110: #000000;
+  /* ---------- RED (Primary) ---------- */
+  --color-red-light: #f5e6e9;
+  --color-red-light-hover: #f0d9dd;
+  --color-red-light-active: #e0b1b9;
+  --color-red-normal: #9a031e;
+  --color-red-normal-hover: #8b031b;
+  --color-red-normal-active: #7b0218;
+  --color-red-dark: #740217;
+  --color-red-dark-hover: #5c0212;
+  --color-red-dark-active: #45010d;
+  --color-red-darker: #36010b;
 
-  /* ---------- Status project (dari badge pada our_project.png) ---------- */
-  --color-status-finished: #c8edc2;
-  --color-status-finished-text: #559a48;
-  --color-status-ongoing: #bdc7d9;
-  --color-status-ongoing-text: #4c5665;
+  /* ---------- VIOLET (Sekunder) ---------- */
+  --color-violet-light: #efe7ec;
+  --color-violet-light-hover: #e7dbe2;
+  --color-violet-light-active: #cdb5c4;
+  --color-violet-normal: #5f0f40;
+  --color-violet-normal-hover: #560e3a;
+  --color-violet-normal-active: #4c0c33;
+  --color-violet-dark: #470b30;
+  --color-violet-dark-hover: #390926;
+  --color-violet-dark-active: #2b071d;
+  --color-violet-darker: #210516;
+
+  /* ---------- ORANGE (Accent) ---------- */
+  --color-orange-light: #fff3e9;
+  --color-orange-light-hover: #feeede;
+  --color-orange-light-active: #fedbbb;
+  --color-orange-normal: #fb8b24;
+  --color-orange-normal-hover: #e27d20;
+  --color-orange-normal-active: #c96f1d;
+  --color-orange-dark: #bc681b;
+  --color-orange-dark-hover: #975316;
+  --color-orange-dark-active: #713f10;
+  --color-orange-darker: #58310d;
+
+  /* ---------- BROWN (Sekunder hangat) ---------- */
+  --color-brown-light: #fcf0e8;
+  --color-brown-light-hover: #fbe8dc;
+  --color-brown-light-active: #f6cfb6;
+  --color-brown-normal: #e36414;
+  --color-brown-normal-hover: #cc5a12;
+  --color-brown-normal-active: #b65010;
+  --color-brown-dark: #aa4b0f;
+  --color-brown-dark-hover: #883c0c;
+  --color-brown-dark-active: #662d09;
+  --color-brown-darker: #4f2307;
+
+  /* ---------- Status project ---------- */
+  --color-status-finished: var(--color-orange-light);
+  --color-status-finished-text: var(--color-brown-dark);
+  --color-status-ongoing: var(--color-violet-light);
+  --color-status-ongoing-text: var(--color-violet-normal);
 
   /* ---------- Ukuran layout ---------- */
   --spacing-section: 3.5rem;
@@ -110,7 +137,7 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
-    color: var(--color-primary-element-utama);
+    color: var(--color-red-darker);
     background-color: var(--color-primary-element-0);
     min-width: 320px;
   }
