@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 
 const services = [
-  "Arsitektur",
-  "Interior Design",
-  "Construction and Renovate",
-  "3D Rendering",
+  "Web Development",
+  "Server Infrastructure",
+  "IT Solutions",
+  "Network & Security",
+  "Artificial Intelligence",
 ];
 
 const company = [
@@ -16,9 +17,9 @@ const company = [
 ];
 
 const addressLines = [
-  "Ruko Delta Niaga Blok B No. 12 - 15 Jalan Waru Delta",
-  "Silicon 2 Lippo Cikarang Kecamatan Cikarang Selatan",
-  "Kabupaten Bekasi 17550",
+  // "Ruko Delta Niaga Blok B No. 12 - 15 Jalan Waru Delta",
+  // "Silicon 2 Lippo Cikarang Kecamatan Cikarang Selatan",
+  "Jakarta",
 ];
 
 export default function Footer() {
@@ -38,13 +39,13 @@ export default function Footer() {
             href="tel:+622189910063"
             className="mt-[5px] block text-[15px] leading-[28px] text-primary-element-20 hover:text-secondary-element-30"
           >
-            (021)-89910063
+            +62 852-8455-1435
           </a>
           <a
             href="mailto:multidesignk@gmail.com"
             className="mt-[5px] block text-[15px] leading-[28px] text-primary-element-20 hover:text-secondary-element-30"
           >
-            multidesignk@gmail.com
+            admin@bintangartakara.com
           </a>
         </div>
 

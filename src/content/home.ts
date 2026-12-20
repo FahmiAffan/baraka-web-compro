@@ -33,32 +33,38 @@ export const heroStats: HeroStat[] = [
 ];
 
 export const servicesIntro =
-  "We provide end-to-end engineering and construction consulting services that cover planning, design, supervision, and regulatory support. Backed by experienced professionals and a proven track record across diverse industries, we deliver solutions that ensure quality, efficiency, safety, and long-term value for every project.";
+  "Empowering Your Business Through Technology We deliver innovative, reliable, and scalable technology solutions designed to help businesses grow, improve operational efficiency, and navigate digital transformation.";
 
 export const services: Service[] = [
   {
-    title: "Interior Design",
+    title: "Web Development",
     description:
-      "Space planning, material selection, and detailing for comfortable, functional interiors that match your identity.",
-    image: "/images/home/service-interior.jpg",
+      "Building modern, responsive, and scalable web applications tailored to your business needs.",
+    image: "/images/home/web-development.png",
   },
   {
-    title: "Arsitektur",
+    title: "Server Infrastructure",
     description:
-      "Architectural design from concept to construction drawings, aligned with site conditions, budget, and regulations.",
-    image: "/images/home/service-architecture.jpg",
+      "Designing and managing reliable, scalable, and high-performance server infrastructures for business operations.",
+    image: "/images/home/server.png",
   },
   {
-    title: "Construction & Renovate",
+    title: "IT Solutions",
     description:
-      "Construction and renovation supervision that keeps quality, cost, schedule, and work safety on track.",
-    image: "/images/home/service-construction.jpg",
+      "Delivering tailored technology solutions to streamline operations and improve business efficiency.",
+    image: "/images/home/solution.png",
   },
   {
-    title: "3D Rendering",
+    title: "Network & Security",
     description:
-      "Realistic 3D visualisation and animation so you can see the final result before construction begins.",
-    image: "/images/home/service-3d.jpg",
+      "Building secure and reliable networks to protect your systems, data, and business operations.",
+    image: "/images/home/network.png",
+  },
+  {
+    title: "Artificial Intelligence",
+    description:
+      "Leveraging AI to automate processes, unlock insights, and build intelligent business solutions.",
+    image: "/images/home/AI.png",
   },
 ];
 

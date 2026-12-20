@@ -64,22 +64,27 @@ function useActiveNavKey(): NavKey | null {
 }
 
 function desktopLinkClass(isActive: boolean) {
-  return `relative py-1 text-body-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-secondary-element-40 after:transition-transform after:duration-300 ${
-    isActive
+  return `relative py-1 text-body-sm transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-secondary-element-40 after:transition-transform after:duration-300 ${isActive
       ? "text-secondary-element-40 after:scale-x-100"
       : "text-primary-element-20 after:scale-x-0 hover:text-secondary-element-30 hover:after:scale-x-100"
-  }`;
+    }`;
 }
 
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-1" aria-label="Multi Design">
-      <span className="text-heading-3 font-extrabold tracking-tight">
+      <img
+        src="/logo-1.png"
+        alt="Multi Design Konstruksindo"
+        className="h-11 w-auto max-w-[140px] object-contain md:h-12"
+      />
+      {/* <span className="text-heading-3 font-extrabold ml-4 text-primary-element-20">Bintang Artakara</span> */}
+      {/* <span className="text-heading-3 font-extrabold tracking-tight">
         <span className="text-[#1C904F]">M</span>
         <span className="text-[#FBF120]">a</span>
         <span className="text-[#EB3237]">n</span>
         <span className="text-primary-element-0">k</span>
-      </span>
+      </span> */}
     </Link>
   );
 }
@@ -161,11 +166,10 @@ export default function Header() {
                   to={item.to}
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`rounded px-2 py-2 text-body-sm ${
-                    isActive
+                  className={`rounded px-2 py-2 text-body-sm ${isActive
                       ? "bg-white/5 text-secondary-element-40"
                       : "text-primary-element-20"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </Link>
